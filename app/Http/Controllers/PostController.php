@@ -79,7 +79,7 @@ class PostController extends Controller
 
         // 論理削除
         $post->is_deleted = true;
-        $post->save();
+        $post->delete();
 
         return redirect()->route('home');
     }
