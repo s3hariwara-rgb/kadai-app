@@ -22,13 +22,19 @@ class PostController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->user()->posts()->create([
+            $validated = $request->user()->posts()->create([
+            'content' => 'required|min:0|max:140',
             'content' => $request->postContent,
+            ],[
+            'content.required' => '投稿は0文字以上140字以内で行ってください',
+            'content.max'      => '投稿は0文字以上140字以内で行ってください',
         ]);
 
         return redirect()->route('home');
     }
 
+
+            
     /**
      * 投稿詳細画面遷移
      *
